@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-5">
+        <img src="{{ object.image.url }}" class="img-fluid">
+    </div>
+
+    <div class="col-md-7">
+        <h1>{{ object.title }}</h1>
+        <p>{{ object.description }}</p>
+
+        <a href="{% url 'movie_update' object.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'movie_delete' object.pk %}" class="btn btn-danger">Удалить</a>
+    </div>
+</div>
+
+{% endblock %}

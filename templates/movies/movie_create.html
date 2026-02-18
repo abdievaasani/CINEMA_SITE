@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Добавить фильм</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+        <div class="mb-3">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            <div style="color:red">
+                {{ field.errors }}
+            </div>
+        </div>
+    {% endfor %}
+
+    <button type="submit">Создать</button>
+</form>
+
+{% endblock %}
